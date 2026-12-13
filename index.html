@@ -390,6 +390,7 @@
 
     /* 앱 설치 안내 */
     .install-card {
+      position: relative;
       background: var(--accent-soft);
       border: 1px solid var(--accent);
       border-radius: 14px;
@@ -401,6 +402,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      padding-right: 18px;
     }
     .install-icon {
       width: 40px;
@@ -425,12 +427,15 @@
       word-break: keep-all;
     }
     .install-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
@@ -458,12 +463,15 @@
       margin-bottom: 0;
     }
     .install-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1;
-      padding: 2px 4px;
+      padding: 4px 6px;
       cursor: pointer;
     }
   </style>
@@ -498,9 +506,9 @@
           <div class="install-title">홈 화면에 추가하면 앱처럼 열려요</div>
           <div class="install-sub" id="installSub">바탕화면 아이콘으로 바로 실행 · 오프라인에서도 열림</div>
         </div>
-        <button class="install-btn" id="installBtn" type="button">앱 설치</button>
         <button class="install-close" id="installClose" type="button" aria-label="안내 닫기">✕</button>
       </div>
+      <button class="install-btn" id="installBtn" type="button">앱처럼 홈 화면에 설치하기</button>
       <div class="install-help" id="installHelp">
         <ol>
           <li>크롬 오른쪽 위 <b>⋮</b> (점 세 개) 메뉴를 누릅니다.</li>
