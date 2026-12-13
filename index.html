@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>실행체크리스트 체크</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#782E34" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="실행체크" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFE7;
+      --text: #1B1D21;
+      --text-sub: #5E6470;
+      --border: #E5DFD3;
+      --accent: #782E34;
+      --accent-soft: #F7EAEB;
+      --ok: #1E7A55;
+      --ok-soft: #E6F4EE;
+      --warn: #B85C00;
+      --warn-soft: #FFF4E5;
+      --shadow: 0 2px 10px rgba(27, 29, 33, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131519;
+        --surface: #1C1F26;
+        --surface-muted: #252932;
+        --text: #F2F4F8;
+        --text-sub: #A2A8B4;
+        --border: #2F3440;
+        --accent: #E07A82;
+        --accent-soft: #361E22;
+        --ok: #4CC38A;
+        --ok-soft: #173327;
+        --warn: #F5A647;
+        --warn-soft: #342514;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Header Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: "Do Hyeon", Pretendard, sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .hero-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      margin-top: 14px;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Task Card */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, opacity 0.2s, transform 0.1s;
+    }
+    .item.done {
+      opacity: 0.62;
+      background: var(--surface-muted);
+    }
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .check-hit {
+      padding: 4px 6px 4px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+    }
+    .check-box {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .item.done .check-box {
+      background: var(--ok);
+      border-color: var(--ok);
+      transform: scale(1.04);
+    }
+    .check-box svg {
+      width: 15px;
+      height: 15px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .item.done .check-box svg {
+      opacity: 1;
+    }
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .item-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .item.done .item-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+    .item-meta {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-sub);
+    }
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .tag.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .item-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+    .detail-toggle {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .detail-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .detail-box.open {
+      display: block;
+    }
+    .detail-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .detail-box li {
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+    .detail-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Add custom task */
+    .add-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .add-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      padding: 4px 6px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* Footer Action */
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .prompt-btn {
+      flex: 1;
+      min-width: 200px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 앱 설치 안내 */
+    .install-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .install-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .install-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 10px;
+      display: block;
+    }
+    .install-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .install-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .install-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .install-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .install-help {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--accent);
+      font-size: 12.5px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .install-help.open {
+      display: block;
+    }
+    .install-help ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .install-help li {
+      margin-bottom: 4px;
+    }
+    .install-help li:last-child {
+      margin-bottom: 0;
+    }
+    .install-close {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">2026-12-13 실행 로드맵</div>
+          <h1>실행체크리스트 체크</h1>
+        </div>
+        <div class="hero-count" id="countText">0 / 0</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="hero-sub">
+        <span id="statusMsg">항목을 누르면 바로 체크됩니다.</span>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="todo">남은 일</button>
+          <button class="filter-btn" data-filter="done">완료</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="install-card" id="installCard">
+      <div class="install-row">
+        <img class="install-icon" src="icon-192.png" alt="앱 아이콘" width="40" height="40" />
+        <div class="install-text">
+          <div class="install-title">홈 화면에 추가하면 앱처럼 열려요</div>
+          <div class="install-sub" id="installSub">바탕화면 아이콘으로 바로 실행 · 오프라인에서도 열림</div>
+        </div>
+        <button class="install-btn" id="installBtn" type="button">앱 설치</button>
+        <button class="install-close" id="installClose" type="button" aria-label="안내 닫기">✕</button>
+      </div>
+      <div class="install-help" id="installHelp">
+        <ol>
+          <li>크롬 오른쪽 위 <b>⋮</b> (점 세 개) 메뉴를 누릅니다.</li>
+          <li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다.</li>
+          <li>확인을 누르면 바탕화면에 <b>실행체크</b> 아이콘이 생깁니다.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="add-box">
+      <input id="newTitle" class="add-input" type="text" placeholder="직접 추가할 할 일 입력..." maxlength="80" />
+      <button id="addBtn" class="add-btn">추가</button>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="footer-actions">
+      <button class="prompt-btn" id="footerInstallBtn" type="button">홈 화면에 추가(앱 설치) 방법 보기</button>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        id: "step1",
+        title: "1단계 · 오늘 바로 할 일 (기반 & 교회)",
+        items: [
+          {
+            id: "t1_hometax",
+            title: "국세청 홈택스에서 사업자등록 신청하기",
+            meta: "상호: 적중정스튜디오 · 주업종 525101 · 부업종 722000 · 간이과세자 · 자택",
+            tags: [{ text: "무료 · 10~30분", cls: "ok" }, { text: "⚠️ 통신판매업 신고는 보류(연 40,500원 절약)", cls: "warn" }],
+            details: [
+              "추천 상호: ①적중정스튜디오(크몽 닉네임 적중정선생 연계) ②주보랑 ③주보랑스튜디오",
+              "업종코드: 주업종 525101(전자상거래 소매업) · 부업종 722000(응용 SW 개발 및 공급업)",
+              "과세유형: 간이과세자 (연 공급대가 1억 400만원 미만 · 부가세 연 1회 1/25 신고, 4,800만원 미만 납부면제)",
+              "통신판매업 신고는 지금 안 함! 간이과세자는 법적 면제 대상이며, 신고 시 매년 1/1 창원시 등록면허세 40,500원 부과됨",
+              "직장 겸업: 사업자등록 사실은 회사(대한사료)에 통보되지 않음. 보수외소득(필요경비 뺀 순이익) 연 2,000만원 초과 시에만 건보료 변동·통보",
+              "가이드 문서: documents/business-registration/주보랑_사업자등록_통신판매업_신청가이드.pdf (8쪽)"
+            ]
+          },
+          {
+            id: "t2_church_audio",
+            title: "오늘 교회 예배 녹음 시 설교·찬양 샘플 2개 챙기기",
+            meta: "크몽 임시저장 중인 설교 음질(#912121) · 주일 찬양 편집(#912135) 포트폴리오용",
+            tags: [{ text: "일요일 오늘", cls: "warn" }, { text: "피클에게 보내면 바로 제출", cls: "" }],
+            details: [
+              "설교 음질 개선(#912121): 30초~1분 오디오 파일 (mp3 또는 wav, 10MB 이하)",
+              "주일 찬양 편집(#912135): 찬양 편집 영상 샘플 1개 (mp4, 500MB 이하)",
+              "파일을 피클 채팅에 보내주시면 임시저장된 크몽 상품 2건에 채워 넣고 즉시 심사 제출함"
+            ]
+          }
+        ]
+      },
+      {
+        id: "step2",
+        title: "2단계 · 무료 웹앱 테스트 & 수익 연결",
+        items: [
+          {
+            id: "t3_peace_test",
+            title: "무료 권리증 웹앱 폰에서 직접 눌러보기",
+            meta: "샘플 링크 카톡 '나에게 보내기'로 붙여 미리보기·승인 도장·오르골 BGM 확인",
+            tags: [{ text: "1분 테스트", cls: "ok" }],
+            link: "https://sehoon303-se.github.io/peace-voucher/",
+            linkText: "권리증 웹앱 열어보기 ↗",
+            details: [
+              "보내는 사람 모드: 5종 권리증 선택 → 받는 분·한마디·보상·BGM(오르골/팡파르/피아노) 고르면 공유 URL 즉시 생성",
+              "받는 사람 모드: 카톡으로 링크 열면 봉투 열기 → 음악 재생 → '승인하기 · 도장 쾅!' 시 꽃가루+공식 승인 도장 찍힘",
+              "카톡 API 심사 없이 링크 복사·붙여넣기만으로 바로 운영 가능 (서버비 0원)"
+            ]
+          },
+          {
+            id: "t4_coupang_partners",
+            title: "쿠팡 파트너스 가입 후 상품 링크 3개 만들기",
+            meta: "꽃다발 · 케이크 · 커피 링크 3개만 피클에게 주면 권리증 하단에 바로 연결(3% 수익)",
+            tags: [{ text: "초기비용 0원", cls: "ok" }],
+            details: [
+              "배너 광고(애드센스/애드핏)는 1,000뷰당 1,000~3,000원이지만, 상황 맞춤 선물 제휴는 구매액 3% 커미션으로 수익성 약 10배",
+              "유료 확장 옵션: 보낸 이가 500원~5만 원 보상 선택 시, 현금 이체 대신 기프티콘·상품권으로 지급해야 전자금융법/카드깡 오해 없이 100% 합법",
+              "고액권(2만~5만 원)에는 수수료 10% 명분으로 아내 이름·사연 들어간 맞춤 화해송/영상 포함 가능"
+            ]
+          }
+        ]
+      },
+      {
+        id: "step3",
+        title: "3단계 · 사업자 나오면 주보랑 USB 20세트 발주",
+        items: [
+          {
+            id: "t5_usb_order",
+            title: "[주보랑] 화이트 USB 8GB 20개 + 박스·지퍼백 주문하기",
+            meta: "총 약 120,800~124,800원 (기존 147,500원보다 약 2.5만 원 절약)",
+            tags: [{ text: "주보랑 USB", cls: "ok" }, { text: "총 약 12.1~12.5만 원", cls: "" }],
+            details: [
+              "USB: 컴퓨존 [태경리테일] TKR D30 8GB 화이트 20개 (4,540원×20 + 배송 2,500 = 93,300원)",
+              "박스: 오렌지포장 크라프트 박스 175×105×55 50장 (5,900 + 배송 3,000 = 8,900원)",
+              "지퍼백: 아이마켓 10×12 100매 (2,600 + 배송 3,000 = 5,600원)",
+              "이번 첫 20세트는 본체 스티커 없이 화이트 USB + 지퍼백·상자 30mm 스티커로 시작 권장",
+              "사업자등록증 발급 완료 후 결제 진행"
+            ]
+          },
+          {
+            id: "t6_nemodi_print",
+            title: "[주보랑] 네모디에 스티커·감사카드 인쇄 & A4 안내문 출력",
+            meta: "600dpi 도련 포함 PDF/PNG 원고 준비 완료",
+            tags: [{ text: "인쇄 원고 완료", cls: "ok" }],
+            details: [
+              "원형 봉인 스티커(지름 30mm · 140개 약 3,000원): 01_봉인_원형스티커_30mm.pdf 업로드",
+              "감사카드 양면(60×60mm · 100장 약 5,000원): 앞 03a + 뒤 03b 업로드 (010-8858-0399 표기됨)",
+              "동봉 안내문 A4(2쪽): 07_USB동봉_안내문_A4.pdf 20장 컬러 출력 (복사집 약 2,000~6,000원)",
+              "USB 배포용 HTML 복사 후 포장 20세트 소요시간 약 25~30분"
+            ]
+          },
+          {
+            id: "t7_usb_listing",
+            title: "[주보랑] USB 판매가·판매처 최종 확정 및 등록",
+            meta: "권장 30,000원+배송비 3,000원 / 크몽 · 스마트스토어 중 결정",
+            tags: [{ text: "건당 순마진 약 18,522원", cls: "ok" }],
+            details: [
+              "세트 원가 4,977원 기준 30,000원 판매 시: 크몽 순마진 17,149~18,522원 / 스마트스토어 약 21,661원",
+              "스마트스토어 간이사업자는 통신판매업 신고번호 없이 개설 가능 (심사 3영업일)",
+              "상품 썸네일 2종(1000×1000 / 652×488) 및 상세 이미지 4장 제작 완료 상태"
+            ]
+          }
+        ]
+      },
+      {
+        id: "step_projects",
+        title: "리보카 · 주보랑 남은 할 일",
+        items: [
+          {
+            id: "p_jubo_community",
+            title: "[주보랑] 교회 커뮤니티 3곳에 홍보 글 올리기",
+            meta: "하나님이 주신 소리 · 하나님의둥지 · 주보나라 (홍보 문안 이미 작성 완료)",
+            tags: [{ text: "주보랑", cls: "ok" }],
+            details: [
+              "홍보 게시판 확인된 카페 3곳: 네이버 '하나님이 주신 소리'(9,523명), 다음 '하나님의둥지'(4,438명), 네이버 '주보나라'(27,279명)",
+              "판매 링크: 크몽 단품(#901418), 크몽 번들+움직이는 예배 PPT 12종(#906786 · 39,000원~), 리틀리(litt.ly/juborang)",
+              "크몽 주문 들어오면 피클에게 알리기 → 주보랑_v1.7_구매자_전달용.zip 발송 처리"
+            ]
+          },
+          {
+            id: "p_jubo_kmong_check",
+            title: "[주보랑] 크몽 대행 3종 (주보·설교·찬양) 심사 확인 및 마무리",
+            meta: "A(#912096) 심사 결과 확인 + B(#912121)·C(#912135) 샘플 제출",
+            tags: [{ text: "심사 대기", cls: "" }],
+            details: [
+              "A(#912096 주보+자막+예배 PPT 대행 · 4.5만/6.9만/9.9만): 심사 제출 완료 (영업일 7일 이내 결과)",
+              "B(#912121 설교 음질 개선 · 2.9만/4.5만/15만): 임시저장 중 → 30초~1분 오디오(mp3/wav, 10MB 이하) 필요",
+              "C(#912135 주일 찬양 편집 · 2.9만/5.5만/19만): 임시저장 중 → 찬양 영상(mp4, 500MB 이하) 필요",
+              "⚠️ 크몽 유입 고객은 크몽 밖 직거래(문자·계좌) 유도 시 제재 대상! 직거래는 유튜브·교회·지인 유입만 활용"
+            ]
+          },
+          {
+            id: "p_reborca_radar_check",
+            title: "[리보카] 창원맘 혜택 레이더 공식 신청 링크 동작 확인하기",
+            meta: "같은 탭 이동으로 수정된 버전 폰에서 눌렀을 때 정상 열리는지 확인",
+            tags: [{ text: "리보카 연계", cls: "ok" }],
+            link: "https://sehoon303-se.github.io/changwon-benefit/?v=20261212g",
+            linkText: "창원맘 레이더 열기 ↗",
+            details: [
+              "혜택 14건 '공식 신청 바로가기' 및 하단 리보카 배너(50초 광고 영상 → 로고·등록 화면) 모두 같은 창 이동으로 수정됨",
+              "매주 월요일 오전 09:30 창원·경남·정부 혜택 주간 자동 갱신 예약 등록 완료 (첫 갱신: 12/14 월)"
+            ]
+          },
+          {
+            id: "p_reborca_daangn",
+            title: "[리보카] 당근 수요 테스트 글 게시 및 실결제 연동 결정하기",
+            meta: "카시트·유모차 세척·렌탈 수요 확인 및 예약/결제 연동 진행 여부 결정",
+            tags: [{ text: "리보카", cls: "" }],
+            details: [
+              "시장조사 요약: 창원 북면 기존 경쟁사 3곳 있음 / 킨더클리닝 가맹비는 총 7,700만 원",
+              "웹앱 4종 모던 화이트 톤(#FFFFFF·#F7F8FA·#191F28)으로 전면 개선 배포 완료",
+              "다음 순서: 당근 수요 테스트 글 올려 실제 문의 반응 본 뒤 → 실결제·예약·푸터·홍보 연동 진행"
+            ]
+          },
+          {
+            id: "p_reborca_wash_call",
+            title: "[리보카] 의창구 문화위생과(055-212-4554) 세탁업 신고 확인하기",
+            meta: "카시트·유모차 세척 사업 관련 신고 필요 여부 전화 확인",
+            tags: [{ text: "행정 확인", cls: "warn" }],
+            details: [
+              "창원시 의창구 문화위생과(055-212-4554)에 카시트·유모차 방문/위탁 세척 시 세탁업 신고 대상인지 문의",
+              "원하시면 피클이 대신 전화 확인도 가능 (허락 시 진행)"
+            ]
+          }
+        ]
+      },
+      {
+        id: "step4",
+        title: "4단계 · 수익 아이디어 보드 (10선 + 목소리 영정)",
+        items: [
+          {
+            id: "i10_voucher",
+            title: "10번. 선물용 권리증 (화해권·면제권 · 광고/제휴형)",
+            meta: "프로토타입 라이브 완료! 쿠팡 파트너스 링크만 끼우면 수익 연결",
+            tags: [{ text: "프로토타입 완료", cls: "ok" }],
+            link: "https://sehoon303-se.github.io/peace-voucher/",
+            linkText: "권리증 웹앱 열기 ↗",
+            details: [
+              "형태 1(무료+광고형): 무료 발급 → 하단 꽃다발·케이크·커피 쿠팡 파트너스(3%) + 창원맘 레이더/리보카 스폰서 배너",
+              "형태 2(보상 연동형): 500원(애교 캔커피)~5만 원(치킨·백화점 상품권) 승인 시 기프티콘 지급 + 수수료 10%(맞춤 노래/영상)",
+              "형태 3(유료 모바일/실물): 5종 세트 7,900원(순수익 약 7,400원) / 실물 지갑 카드+봉투 9,900원"
+            ]
+          },
+          {
+            id: "i08_voice_memorial",
+            title: "8번 확장. 목소리 영정 / 부모님 목소리 타임캡슐",
+            meta: "고인·부모님 육성 복원 + QR/NFC 추모 액자·기념관 (건당 6.9만~14.9만 원)",
+            tags: [{ text: "스원8 강점 특화", cls: "ok" }],
+            details: [
+              "사후 추모용('목소리 영정 / 추모 소리 액자'): 옛 영상·카톡 음성에서 고인 목소리만 스원8로 추출·잡음 제거 → 디지털 6.9만 원 / QR·NFC 원목 액자 14.9만 원(순수익 약 11만 원)",
+              "생전 효도용('기억 소리 액자 / 백년 유산'): 어르신 거부감 없게 네이밍 변경. 라이트 2.9만 / 스탠다드 5.9만(QR카드 2장) / 프리미엄 12.9만(USB+녹취록)",
+              "법적·윤리 원칙: AI 가짜 목소리 합성(딥페이크) 절대 금지, 실제 생전 육성 원본만 복원 + 검색 차단(noindex)·비밀번호 잠금·30일 후 원본 파기"
+            ]
+          },
+          {
+            id: "i04_timecapsule",
+            title: "4번. 디지털 타임캡슐 보관권 (1년·5년 뒤 도착)",
+            meta: "D-Day 잠금 웹 링크(무료/광고형) + 봉인 카드·USB 실물(4,900~29,000원)",
+            tags: [{ text: "서버비 0원 설계 가능", cls: "" }],
+            details: [
+              "3대 테마: 육아 캡슐(5~10년 뒤 아이에게), 부부·연인 기념일 캡슐(1년 뒤 오늘), 새해·수능 다짐 캡슐",
+              "무료(광고형): URL 자체에 데이터 담아 서버비 0원 + D-Day 전까지 카운트다운 접속 시 기념일 선물 제휴/배너 수익",
+              "유료(4,900~29,000원): 사진·목소리 + 구글 드라이브/메일 예약 발송 + 실물 왁스씰 봉인 카드 또는 타임캡슐 USB 박스 발송"
+            ]
+          },
+          {
+            id: "i01_accountability",
+            title: "1번. 미루는 일 '완주 강제권' (2주 인증 티켓)",
+            meta: "매일 인증 체크로 끝낼 때까지 관리 (건당 1~3만 원)",
+            tags: [{ text: "무재고", cls: "" }],
+            details: [
+              "재능이 아닌 '시스템·강제력' 판매: 2주간 매일 정해진 시간 인증 확인",
+              "예상 수익: 건당 1~3만 원 / 드는 시간: 하루 10분 / 리스크: 환불·중도포기 규정 명확화 필수"
+            ]
+          },
+          {
+            id: "i02_failure_data",
+            title: "2번. 직접 겪은 '실패·오답 데이터' 판매",
+            meta: "사업자·음향장비·공부방 시행착오 오답노트 (건당 5,000~1.5만 원)",
+            tags: [{ text: "1회 정리 후 자동", cls: "" }],
+            details: [
+              "성공담이 아니라 '이거 샀다가 돈 버렸다 / 이 순서로 해서 망했다' 실전 오답 리스트",
+              "예상 수익: 건당 5,000~1.5만 원 / 드는 시간: 1회 정리 후 자동 판매 / 리스크: 특정 업체 비방·명예훼손 피하기"
+            ]
+          },
+          {
+            id: "i03_decision",
+            title: "3번. 결정장애 대신 골라주는 '1,000원 선택 대행권'",
+            meta: "예산·상황만 보고 딱 1개 정해 주기 (바이럴·유입용)",
+            tags: [{ text: "건당 1~3천 원", cls: "" }],
+            details: [
+              "비교 스트레스 없이 예산·조건만 적으면 딱 1개만 이유와 함께 결정해 주는 서비스",
+              "예상 수익: 건당 1~3천 원(바이럴·미끼 상품) / 시간: 건당 5분 / 리스크: 불만족 시 재추천 1회 기준"
+            ]
+          },
+          {
+            id: "i05_benefit_alert",
+            title: "5번. 지역·조건별 '숨은 혜택/지원금 알림권'",
+            meta: "창원맘 혜택 레이더 확장 모델 (월 3,900~9,900원 구독)",
+            tags: [{ text: "창원맘 레이더 연계", cls: "ok" }],
+            details: [
+              "매주 바뀌는 지자체·기관 혜택 중 내 조건에 맞는 것만 골라 주는 구독권",
+              "예상 수익: 월 3,900~9,900원 / 시간: 주 1회 30분 / 리스크: 공식 출처 오류 없도록 원문 링크 필수"
+            ]
+          },
+          {
+            id: "i06_idle_rental",
+            title: "6번. '장비·공간' 사기 전 3일 체험권 (유휴 자원 대여)",
+            meta: "보유 장비·공간을 사기 전 짧게 체험 대여 (1일 1~5만 원)",
+            tags: [{ text: "보증금 약관 필수", cls: "warn" }],
+            details: [
+              "집·차·창고·음향장비 등 놀고 있는 시간이나 체험 기회를 쪼개서 대여",
+              "예상 수익: 1일 1~5만 원 / 시간: 전달·수거 15분 / 리스크: 파손·보증금 약관 필수"
+            ]
+          },
+          {
+            id: "i07_web_calc",
+            title: "7번. 1회성 맞춤 진단·계산기 '웹 도구 이용권'",
+            meta: "조건 입력 시 견적·마진 바로 계산해 주는 HTML 도구 (5,000~2만 원)",
+            tags: [{ text: "제작 후 자동", cls: "" }],
+            details: [
+              "내 숫자만 넣으면 견적·마진·유불리가 바로 나오는 웹페이지 1회/평생 이용권",
+              "예상 수익: 건당 5,000~2만 원 / 시간: 제작 후 0분 / 리스크: 무단 공유 방지용 링크·코드 필요"
+            ]
+          },
+          {
+            id: "i09_community",
+            title: "9번. 투잡러·소규모 원장님 '익명 정보방 입장권'",
+            meta: "홍보 없는 실전 단가·거래처 정보방 (월 5,000~1.5만 원)",
+            tags: [{ text: "구독형", cls: "" }],
+            details: [
+              "광고·홍보 없이 실제 운영자들끼리 단가·거래처·현실 고민만 나누는 폐쇄형 모임 패스",
+              "예상 수익: 월 5,000~1.5만 원 / 시간: 주 2~3회 관리 / 리스크: 방치 시 이탈·초기 멤버 확보"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const CUSTOM_KEY = "custom_items_list";
+    const HIDDEN_KEY = "hidden_items_list";
+    let currentFilter = "all";
+
+    function isDone(id) {
+      return localStorage.getItem("done_" + id) === "1";
+    }
+    function setDone(id, val) {
+      localStorage.setItem("done_" + id, val ? "1" : "0");
+    }
+    function getHiddenIds() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function hideBuiltinItem(id) {
+      const hidden = getHiddenIds();
+      if (!hidden.includes(id)) {
+        hidden.push(id);
+        localStorage.setItem(HIDDEN_KEY, JSON.stringify(hidden));
+      }
+    }
+    function getCustomItems() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveCustomItems(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function checkSvg() {
+      return '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    }
+
+    function render() {
+      const container = document.getElementById("sections");
+      container.innerHTML = "";
+
+      const hiddenIds = getHiddenIds();
+      const customList = getCustomItems();
+      const allSections = SECTIONS.map(sec => ({
+        ...sec,
+        items: sec.items.filter(it => !hiddenIds.includes(it.id))
+      })).filter(sec => sec.items.length > 0);
+      if (customList.length > 0) {
+        allSections.unshift({
+          id: "custom",
+          title: "직접 추가한 할 일",
+          isCustom: true,
+          items: customList
+        });
+      }
+
+      let total = 0;
+      let doneCount = 0;
+
+      allSections.forEach(sec => {
+        const secItems = sec.items;
+        let secDone = 0;
+        secItems.forEach(it => {
+          total++;
+          if (isDone(it.id)) {
+            doneCount++;
+            secDone++;
+          }
+        });
+
+        const visibleItems = secItems.filter(it => {
+          const d = isDone(it.id);
+          if (currentFilter === "todo") return !d;
+          if (currentFilter === "done") return d;
+          return true;
+        });
+
+        if (visibleItems.length === 0) return;
+
+        const secEl = document.createElement("div");
+        secEl.className = "section";
+
+        const head = document.createElement("div");
+        head.className = "section-head";
+        head.innerHTML = `
+          <div class="section-title">${sec.title}</div>
+          <div class="section-badge">${secDone}/${secItems.length}</div>
+        `;
+        secEl.appendChild(head);
+
+        const listEl = document.createElement("div");
+        listEl.className = "list";
+
+        visibleItems.forEach(it => {
+          const done = isDone(it.id);
+          const itemEl = document.createElement("div");
+          itemEl.className = "item" + (done ? " done" : "");
+
+          const main = document.createElement("div");
+          main.className = "item-main";
+
+          const checkHit = document.createElement("div");
+          checkHit.className = "check-hit";
+          checkHit.setAttribute("role", "checkbox");
+          checkHit.setAttribute("aria-checked", done ? "true" : "false");
+          checkHit.onclick = (e) => {
+            e.stopPropagation();
+            setDone(it.id, !isDone(it.id));
+            render();
+          };
+
+          const box = document.createElement("div");
+          box.className = "check-box";
+          box.innerHTML = checkSvg();
+          checkHit.appendChild(box);
+
+          const body = document.createElement("div");
+          body.className = "item-body";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "item-title";
+          titleRow.textContent = it.title + (it.details && it.details.length > 0 ? " ▾" : "");
+          body.appendChild(titleRow);
+
+          if (it.meta) {
+            const meta = document.createElement("div");
+            meta.className = "item-meta";
+            meta.textContent = it.meta;
+            body.appendChild(meta);
+          }
+
+          if (it.tags && it.tags.length > 0) {
+            const tags = document.createElement("div");
+            tags.className = "item-tags";
+            it.tags.forEach(tg => {
+              const s = document.createElement("span");
+              s.className = "tag " + (tg.cls || "");
+              s.textContent = tg.text;
+              tags.appendChild(s);
+            });
+            body.appendChild(tags);
+          }
+
+          main.appendChild(checkHit);
+          main.appendChild(body);
+
+          const del = document.createElement("button");
+          del.className = "del-btn";
+          del.textContent = "삭제";
+          del.onclick = (e) => {
+            e.stopPropagation();
+            if (sec.isCustom) {
+              const next = getCustomItems().filter(x => x.id !== it.id);
+              saveCustomItems(next);
+            } else {
+              hideBuiltinItem(it.id);
+            }
+            localStorage.removeItem("done_" + it.id);
+            render();
+          };
+          main.appendChild(del);
+
+          itemEl.appendChild(main);
+
+          if (it.details && it.details.length > 0) {
+            const detBox = document.createElement("div");
+            detBox.className = "detail-box";
+            const ul = document.createElement("ul");
+            it.details.forEach(line => {
+              const li = document.createElement("li");
+              li.textContent = line;
+              ul.appendChild(li);
+            });
+            detBox.appendChild(ul);
+
+            body.onclick = () => {
+              const open = detBox.classList.toggle("open");
+              titleRow.textContent = it.title + (open ? " ▴" : " ▾");
+            };
+
+            if (it.link) {
+              const a = document.createElement("a");
+              a.className = "item-link";
+              a.href = it.link;
+              a.textContent = it.linkText || "열기 ↗";
+              itemEl.appendChild(a);
+            }
+            itemEl.appendChild(detBox);
+          } else if (it.link) {
+            const a = document.createElement("a");
+            a.className = "item-link";
+            a.href = it.link;
+            a.textContent = it.linkText || "열기 ↗";
+            itemEl.appendChild(a);
+          }
+
+          listEl.appendChild(itemEl);
+        });
+
+        secEl.appendChild(listEl);
+        container.appendChild(secEl);
+      });
+
+      document.getElementById("countText").textContent = `${doneCount} / ${total}`;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("statusMsg").textContent =
+        doneCount === total && total > 0
+          ? "오늘 목표 전부 완료하셨어요! 🎉"
+          : `남은 일 ${total - doneCount}건 · 탭하면 자동 저장됩니다`;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      };
+    });
+
+    function addCustom() {
+      const inp = document.getElementById("newTitle");
+      const val = inp.value.trim();
+      if (!val) return;
+      const list = getCustomItems();
+      list.unshift({
+        id: "c_" + Date.now(),
+        title: val,
+        meta: "직접 추가한 항목",
+        tags: []
+      });
+      saveCustomItems(list);
+      inp.value = "";
+      render();
+    }
+
+    document.getElementById("addBtn").onclick = addCustom;
+    document.getElementById("newTitle").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addCustom();
+    });
+
+    render();
+
+    /* ---------- PWA: 홈 화면 추가 / 설치 안내 ---------- */
+    (function () {
+      const card = document.getElementById("installCard");
+      const btn = document.getElementById("installBtn");
+      const sub = document.getElementById("installSub");
+      const help = document.getElementById("installHelp");
+      const close = document.getElementById("installClose");
+      const footerBtn = document.getElementById("footerInstallBtn");
+      const CLOSED_KEY = "install_card_closed";
+      let deferredPrompt = null;
+
+      const isStandalone = () =>
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+
+      function showHelp() {
+        help.classList.add("open");
+        card.style.display = "";
+        sub.textContent = "크롬 ⋮ 메뉴 → ‘홈 화면에 추가’를 눌러 주세요.";
+      }
+
+      if (isStandalone()) {
+        card.style.display = "none";
+      } else if (localStorage.getItem(CLOSED_KEY) === "1") {
+        card.style.display = "none";
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (!isStandalone()) card.style.display = "";
+        btn.textContent = "앱 설치";
+      });
+
+      btn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (choice && choice.outcome === "accepted") {
+            card.style.display = "none";
+            return;
+          }
+        }
+        showHelp();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        card.style.display = "none";
+      });
+
+      close.addEventListener("click", () => {
+        card.style.display = "none";
+        localStorage.setItem(CLOSED_KEY, "1");
+      });
+
+      footerBtn.addEventListener("click", () => {
+        localStorage.removeItem(CLOSED_KEY);
+        showHelp();
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
