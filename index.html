@@ -77,7 +77,7 @@
       gap: 12px;
     }
     .hero-kicker {
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--accent);
@@ -86,17 +86,18 @@
     .hero h1 {
       margin: 0;
       font-family: "Do Hyeon", Pretendard, sans-serif;
-      font-size: 24px;
+      font-size: 34px;
       font-weight: 400;
       letter-spacing: -0.01em;
+      line-height: 1.25;
     }
     .hero-count {
       font-family: "JetBrains Mono", monospace;
-      font-size: 18px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -115,26 +116,26 @@
       transition: width 0.25s ease;
     }
     .hero-sub {
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 12px;
+      font-size: 19px;
       color: var(--text-sub);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
     .filter-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
     .filter-btn {
       border: 1px solid var(--border);
       background: var(--surface-muted);
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -155,17 +156,17 @@
       margin: 0 2px 10px;
     }
     .section-title {
-      font-size: 15px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .section-badge {
-      font-size: 11px;
+      font-size: 16px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--surface-muted);
       color: var(--text-sub);
@@ -202,16 +203,16 @@
       align-items: flex-start;
     }
     .check-box {
-      width: 26px;
-      height: 26px;
-      min-width: 26px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 10px;
+      border: 2.5px solid var(--accent);
       background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 0;
+      margin-top: 2px;
       transition: background 0.15s, border-color 0.15s, transform 0.12s;
     }
     .item.done .check-box {
@@ -220,8 +221,8 @@
       transform: scale(1.04);
     }
     .check-box svg {
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       stroke: #fff;
       stroke-width: 3;
       fill: none;
@@ -237,32 +238,34 @@
       cursor: pointer;
     }
     .item-title {
-      font-size: 15px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--text);
       word-break: keep-all;
+      line-height: 1.4;
     }
     .item.done .item-title {
       text-decoration: line-through;
       color: var(--text-sub);
     }
     .item-meta {
-      margin-top: 4px;
-      font-size: 13px;
+      margin-top: 6px;
+      font-size: 19px;
       color: var(--text-sub);
       word-break: keep-all;
+      line-height: 1.45;
     }
     .item-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
     .tag {
-      font-size: 11px;
+      font-size: 16px;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
       background: var(--surface-muted);
       color: var(--text-sub);
     }
@@ -276,37 +279,38 @@
     }
     .item-link {
       display: inline-block;
-      margin-top: 8px;
-      font-size: 12px;
+      margin-top: 10px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--accent);
       text-decoration: none;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
       background: var(--accent-soft);
     }
     .detail-toggle {
       display: inline-block;
-      margin-top: 8px;
-      margin-right: 6px;
-      font-size: 12px;
+      margin-top: 10px;
+      margin-right: 8px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-sub);
       background: var(--surface-muted);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
       cursor: pointer;
     }
     .detail-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 18.5px;
       color: var(--text);
+      line-height: 1.5;
     }
     .detail-box.open {
       display: block;
@@ -341,17 +345,17 @@
       background: var(--bg);
       color: var(--text);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 20px;
       font-family: inherit;
     }
     .add-btn {
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 14px;
+      font-size: 20px;
       font-weight: 700;
-      padding: 0 16px;
+      padding: 0 18px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
@@ -360,10 +364,11 @@
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 12px;
-      padding: 4px 6px;
+      font-size: 18px;
+      padding: 4px 8px;
       cursor: pointer;
-      margin-left: 4px;
+      margin-left: 6px;
+      white-space: nowrap;
     }
 
     /* Footer Action */
@@ -381,9 +386,9 @@
       text-decoration: none;
       background: var(--accent);
       color: #fff;
-      font-size: 14px;
+      font-size: 20px;
       font-weight: 700;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       box-shadow: var(--shadow);
     }
@@ -394,20 +399,20 @@
       background: var(--accent-soft);
       border: 1px solid var(--accent);
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     .install-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-right: 18px;
+      gap: 12px;
+      padding-right: 24px;
     }
     .install-icon {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
       border-radius: 10px;
       display: block;
     }
@@ -416,36 +421,36 @@
       min-width: 0;
     }
     .install-title {
-      font-size: 13.5px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--accent);
     }
     .install-sub {
-      margin-top: 2px;
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 18px;
       color: var(--text-sub);
       word-break: keep-all;
     }
     .install-btn {
       display: block;
       width: 100%;
-      margin-top: 10px;
+      margin-top: 12px;
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 13.5px;
+      font-size: 20px;
       font-weight: 700;
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
     }
     .install-help {
       display: none;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--accent);
-      font-size: 12.5px;
+      font-size: 18.5px;
       color: var(--text);
       word-break: keep-all;
     }
@@ -454,22 +459,22 @@
     }
     .install-help ol {
       margin: 0;
-      padding-left: 18px;
+      padding-left: 22px;
     }
     .install-help li {
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .install-help li:last-child {
       margin-bottom: 0;
     }
     .install-close {
       position: absolute;
-      top: 6px;
-      right: 8px;
+      top: 8px;
+      right: 10px;
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 15px;
+      font-size: 22px;
       line-height: 1;
       padding: 4px 6px;
       cursor: pointer;
