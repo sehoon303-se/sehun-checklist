@@ -1,7 +1,7 @@
 /* 실행체크리스트 체크 - Service Worker
  * 전략: network-first (온라인이면 항상 최신, 오프라인이면 캐시)
  */
-const CACHE = "sehun-checklist-v3";
+const CACHE = "sehun-checklist-v4";
 const PRECACHE = [
   "./",
   "./index.html",
