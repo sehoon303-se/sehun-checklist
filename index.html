@@ -327,6 +327,93 @@
       margin-bottom: 0;
     }
 
+    /* D1체크 통합 정리 — 문서 카드 · 그룹 라벨 */
+    .section-note {
+      margin: -2px 2px 10px;
+      font-size: 17px;
+      color: var(--text-sub);
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+    .doc-card {
+      background: linear-gradient(150deg, #344454 0%, #232E3E 100%);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(26, 38, 54, 0.18);
+      margin-bottom: 14px;
+    }
+    .doc-kicker {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #9CC2FA;
+      margin-bottom: 4px;
+    }
+    .doc-title {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .doc-meta {
+      margin-top: 7px;
+      font-size: 16px;
+      color: #C7D3E3;
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+    .doc-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+    }
+    .doc-num {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #EAF1FD;
+    }
+    .doc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .doc-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 10px;
+      background: #3A80EF;
+      color: #fff;
+    }
+    .doc-btn.ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #EAF1FD;
+    }
+    .group-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 2px 2px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .group-label:first-child { margin-top: 4px; }
+
     /* Add custom task */
     .add-box {
       background: var(--surface);
@@ -539,90 +626,154 @@
     const SECTIONS = [
       {
         id: "step_d1check",
-        title: "D1체크 · BM 특허 & 오픈 준비",
+        title: "D1체크(하루전체크) 통합 정리",
+        note: "브랜드·가격·법적 근거·특허·세무·남은 할 일을 이 카드 하나에 모았습니다. 자세한 것은 아래 정리집 PDF에 그대로 들어 있어요.",
+        doc: {
+          kicker: "D1CHECK · 정리집",
+          title: "D1체크 통합 정리집",
+          meta: "A4 13쪽 · 2026-12-14 갱신 · 브랜드·가격·4대 법적 근거·특허·세무·산출물·남은 할 일",
+          file: "d1check-summary.pdf",
+          nums: ["의뢰 10,000원", "긍정 5,000원", "부정 10,000원", "특허 13,800원"]
+        },
         items: [
           {
             id: "d1_prior_art",
-            title: "D1체크 BM 특허 선행조사 결과 확인 (KIPRIS 6건)",
-            meta: "가장 가까운 선행특허 3건과 차별점 · 조사 원문 documents/d1check-patent/선행특허_조사_결과.md",
+            group: "① 특허 — 13,800원으로 출원일 잡기",
+            title: "특허 선행조사 결과 확인 (KIPRIS 6건)",
+            meta: "6요소를 하나로 묶은 직접 선행특허는 확인되지 않음 · 원문 documents/d1check-patent/선행특허_조사_결과.md",
             tags: [{ text: "조사 완료", cls: "ok" }, { text: "직접 선행특허 없음", cls: "" }],
             details: [
-              "검색: KIPRIS에서 ‘부동산 임장 대행’ 4건, ‘리뷰 열람’ 명칭 0건, ‘현장*조사’ 49건, ‘모자이크’ 521건, ‘블라인드*리뷰*열람’ 전문 36건(모두 무관)",
-              "최근접 1: 10-2026-0105798 조사원 배정 및 현장확인 연계형 임대차 권리조사 관리 시스템(두레시닝, 등록) — 조사원 배정·GPS 검증·체크리스트·상태전이",
-              "최근접 2: 10-2026-0104959 현장조사 및 공부조사 연계형 부동산 권리위험 평가 시스템(두레시닝, 등록) — 공부 대조·위험점수",
-              "최근접 3: 10-2016-0038305 대리 촬영 서비스 시스템 및 방법(장욱, 소멸) — 현장 인접 제3자 대리 획득 착상",
-              "위험 문헌: 10-2017-0019820 영상 모자이크 처리(SK텔레콤, 등록) — 모자이크 영역을 키값으로 암호화하고 사용자별 선별 해제. 그래서 청구항은 ‘판정→차등가→결제검증→복호화→적립’ 연쇄로 써야 함",
-              "결론: 6요소(D-1 시점·복수 풍문·AI 비식별·긍정부정 판정·차등 열람가·결제검증 복원·기여자 정산)를 하나로 묶은 직접 선행특허는 확인되지 않음"
+              "검색: ‘부동산 임장 대행’ 4건 · ‘리뷰 열람’ 명칭 0건 · ‘현장*조사’ 49건 · ‘모자이크’ 521건 · ‘블라인드*리뷰*열람’ 전문 36건(모두 무관)",
+              "가장 위협적인 문헌: 10-2017-0019820 영상 모자이크 처리(SK텔레콤, 등록) — 모자이크 영역을 키값으로 암호화하고 사용자별 선별 해제",
+              "그래서 청구항은 ‘판정 → 차등 열람가 → 결제 검증 → 원본 복호화 → 기여자 적립’의 연쇄를 하나의 독립항으로 씁니다",
+              "비식별·모자이크 단독, 리뷰 감정분류 단독은 선행문헌이 있어 단독 청구 금지 — 정리집 PDF ‘05 BM 특허’에 6건 표와 설계 지침"
             ]
           },
           {
             id: "d1_provisional",
-            title: "D1체크 BM 특허 임시명세서 13,800원으로 가출원하기",
+            group: "① 특허 — 13,800원으로 출원일 잡기",
+            title: "임시명세서 13,800원으로 가출원 접수하기",
             meta: "특허로(patent.go.kr) 전자출원 · 출원료 46,000원 → 개인 70% 감면 13,800원 · PDF 그대로 첨부",
             tags: [{ text: "13,800원", cls: "ok" }, { text: "출원일 선점", cls: "warn" }],
             link: "https://www.patent.go.kr/",
             linkText: "특허로 열기 ↗",
             details: [
-              "첨부 파일: documents/d1check-patent/D1체크_BM특허_임시명세서_초안.pdf (A4 10장 · 발명의 명칭·기술분야·배경기술·과제·해결수단·실시예 5개·도면 3장·요약서·접수 부록 포함)",
+              "첨부 파일: documents/d1check-patent/D1체크_BM특허_임시명세서_초안.pdf (A4 10장 · 발명의 명칭·기술분야·배경기술·과제·해결수단·실시예 5개·도면 3장·요약서·접수 부록)",
               "1단계: 특허로 로그인(공동인증서·간편인증) → 특허고객번호 확인. 출원인=발명자=정세훈으로 넣어야 70% 감면 대상",
               "2단계: 전자출원 → 특허(실용신안) 출원서 작성. 발명의 명칭은 PDF 1쪽 문구를 그대로 입력",
               "3단계: 출원서 [기타사항]란의 ‘임시 명세서’ 반드시 체크 → 명세서 첨부에 위 PDF 업로드(청구범위는 비워 둠)",
-              "4단계: 수수료 단계에서 감면 구분 ‘개인(발명자와 출원인 동일)’ 선택 → 46,000원의 70% 감면, 13,800원 결제(임시명세서는 56,000원 할증 제외)",
-              "5단계: 접수 후 출원번호·접수일 캡처, 출원사실증명원 발급해 보관. 이 날짜가 14개월·12개월 기한의 기준일",
-              "참고 비용: 심사청구료는 보정 후 3년 내, 개인 70% 감면 기본 49,800원 + 청구항 1항당 15,300원 (앞서 말한 65,100원은 2026년 인상 전 금액)"
+              "4단계: 수수료 단계에서 감면 구분 ‘개인(발명자와 출원인 동일)’ 선택 → 13,800원 결제(임시명세서는 56,000원 할증 제외)",
+              "5단계: 접수 후 출원번호·접수일 캡처, 출원사실증명원 발급해 보관. 이 날짜가 14개월·12개월·3년 기한의 기준일",
+              "참고: 심사청구료는 보정 후 3년 내, 개인 70% 감면 기본 49,800원 + 청구항 1항당 15,300원"
             ]
           },
           {
             id: "d1_amend",
-            title: "임시명세서 보정(청구항 포함 정식 명세서) — 출원일 +14개월",
+            group: "① 특허 — 13,800원으로 출원일 잡기",
+            title: "보정(청구항 포함 정식 명세서) — 접수일 +14개월",
             meta: "기한을 넘기면 출원이 취하된 것으로 보며 출원번호가 효력을 잃습니다 (특허법 제42조의2 제3항)",
             tags: [{ text: "절대 기한", cls: "warn" }, { text: "청구항 초안 준비됨", cls: "ok" }],
             details: [
-              "PDF 5쪽 ‘참고 · 청구항 초안’에 독립항 1개(시스템)·종속항 3개·방법항 1개를 넣어 두었음 — 보정 시 그대로 쓰거나 다듬어 사용",
-              "보정 시 임시명세서에 없던 내용을 더하면 그 부분은 출원일을 인정받지 못함(신규사항). 실시예·수치를 미리 넣어 둔 이유",
-              "여유가 있으면 매출·시장 반응을 본 뒤 변리사 감수(보정·청구항 작성 150만~300만원)를 받아 청구항을 다듬는 순서 권장",
-              "내용을 크게 보강할 필요가 생기면 출원일 +12개월 안에 국내우선권 주장 재출원(특허법 제55조)으로 내용을 추가할 수 있음"
+              "임시명세서 PDF 5쪽 ‘참고 · 청구항 초안’에 독립항 1개(시스템)·종속항 3개·방법항 1개를 넣어 두었음",
+              "보정 시 임시명세서에 없던 내용을 더하면 그 부분은 출원일을 인정받지 못함(신규사항) — 실시예·수치를 미리 넣어 둔 이유",
+              "여유가 있으면 매출·시장 반응을 본 뒤 변리사 감수(보정·청구항 작성 150만~300만원)를 받아 다듬는 순서 권장",
+              "내용을 크게 보강할 필요가 생기면 접수일 +12개월 안에 국내우선권 주장 재출원(특허법 제55조)으로 추가 가능"
             ]
           },
           {
             id: "d1_disclosure_clock",
-            title: "공개일 기록해 두기 — 하루체크 라이브 공개로 12개월 시계가 이미 돌고 있음",
+            group: "① 특허 — 13,800원으로 출원일 잡기",
+            title: "공개일 기록 — 공개일 +12개월 시계가 이미 돌고 있음",
             meta: "https://sehoon303-se.github.io/harucheck/ 공개 상태 · 공개일 +12개월 안에 출원해야 공지예외(특허법 제30조) 적용",
             tags: [{ text: "12개월", cls: "warn" }, { text: "빠를수록 안전", cls: "" }],
             link: "https://sehoon303-se.github.io/harucheck/",
             linkText: "D1체크 라이브 열기 ↗",
             details: [
-              "공지예외 주장은 출원서에 취지 기재 + 30일 이내 증명서류 제출이 필요함. 임시명세서 출원 시 함께 체크해 두면 안전",
+              "공지예외 주장은 출원서에 취지 기재 + 30일 이내 증명서류 제출이 필요 — 임시명세서 출원할 때 함께 체크",
               "내 공개는 공지예외로 구제되지만, 그 사이 제3자가 같은 내용을 공개하면 신규성 다툼이 어려워짐. 그래서 ‘본격 홍보 전에 가출원’",
-              "해외 판매 계획이 있으면 공개일 +12개월 안에 PCT 출원(조약우선권) 여부 결정 필요"
+              "해외 판매 계획이 있으면 공개일 +12개월 안에 PCT 출원(조약우선권) 여부 결정"
             ]
           },
           {
-            id: "d1_open_check",
-            title: "D1체크 오픈 점검 — 히어로·광고·실제 결제/모자이크 연동 결정",
-            meta: "라이브 앱은 데모 결제·규칙 기반 판정 상태 · 실제 오픈 전에 정할 것 4가지",
-            tags: [{ text: "오픈 전", cls: "warn" }, { text: "정할 것 4가지", cls: "" }],
-            link: "https://sehoon303-se.github.io/harucheck/",
-            linkText: "D1체크 앱 열기 ↗",
+            id: "d1_biz_tax",
+            group: "② 사업 · 세무",
+            title: "사업자·세무 준비 — 525103 · 원천징수 3.3% · 부가세 명세",
+            meta: "정식으로 팔기로 하면 사업자등록 · PG 계약 전에 통신판매업 요구 여부 확인",
+            tags: [{ text: "확인 필요", cls: "warn" }, { text: "정리집 PDF에 표로", cls: "" }],
             details: [
-              "① 결제: 테스트 모드로 둘지, 실제 PG(토스·포트원 등)를 붙일지 — 사업자등록·통신판매업 신고와 함께 결정",
-              "② AI 모자이크: 규칙/데모 판정으로 시작할지, 실제 얼굴·번호판 검출 모델을 붙일지 — 서버 비용과 개인정보 처리방침이 함께 바뀜",
-              "③ 히어로 정산: 열람가 배분율(예: 기여자 60 / 플랫폼 40), 부정 항목 배분 상한, 정산 주기(주/월), 지급 수단 확정",
-              "④ 수익 구조: 부정 항목 열람가 상향 계수(a)와 상한가(Pmax), 의뢰비(10,000원)·열람비(5,000원·히어로 3,000원) 최종 확정",
-              "오픈 순서 추천: 창원 1개 동에서 히어로 5명으로 수기 운영 테스트 → 결제·정산 규칙 굳히기 → PG 연동"
+              "주업종 525103 전자상거래 소매 중개업 — 기존 사업(적중정스튜디오 525101)과 별개로 볼지 세무서에 확인",
+              "PG 카드결제를 붙이면 통신판매업 신고증을 요구하는 PG가 많음. 간이과세자는 법적 신고 의무가 면제이므로 PG 계약 조건을 먼저 확인",
+              "히어로 적립금을 인적용역 사업소득자에게 지급하면 3.3% 원천징수(소득세 3% + 지방소득세 0.3%). 신고·납부는 지급한 달의 다음 달 10일, 사업소득 간이지급명세서는 다음 달 말일까지",
+              "부가가치세법 제75조(자료제출): 판매·결제를 대행·중개하는 사업자는 월별 거래 명세를 분기 말일의 다음 달 15일까지 제출 — 적용 대상인지 세무서 확인, 중개 매출만 잡히도록 분리",
+              "직장인 부업은 보수외소득(순이익) 연 2,000만원 초과 시 건강보험료가 추가로 부과될 수 있음"
             ]
           },
           {
             id: "d1_terms",
-            title: "D1체크 약관·면책·개인정보 처리방침 게시하기",
+            group: "② 사업 · 세무",
+            title: "약관·면책·개인정보 처리방침 게시하기",
             meta: "AI 모자이크 안전망 + 신고·삭제 절차 + 4대 법적 근거를 문서로 남겨야 플랫폼 책임을 방어할 수 있음",
             tags: [{ text: "법적 안전판", cls: "warn" }],
             details: [
               "필수 3종: 이용약관(의뢰·히어로·열람·환불), 개인정보 처리방침(수집항목·보유기간·파기), 커뮤니티 가이드(허위·비방·신상 노출 금지)",
-              "4대 법적 근거를 앱 안내문과 약관에 명시: 정보통신망법 명예훼손·허위사실, 개인정보 보호법(초상·번호판·호수), 형법상 모욕, 부동산 거래 관련 허위 정보 금지",
+              "4대 근거를 앱 안내문과 약관에 명시: 공인중개사법(2016노3746) · 형법 제319조(2021도15507·2023도15164·2023도16019) · 정보통신망법 제70조·형법 제307조·개인정보보호법 · 신용정보법·경비업법·위치정보법(2012도5525)",
               "면책 문구만으로는 부족 — AI 모자이크·비식별 편집, 신고 즉시 비공개, 30일 내 원본 파기 같은 ‘기술적 안전망’을 함께 운영해야 실제 책임 방어가 됨",
               "히어로에게도 업로드 전 동의(제3자 개인정보 촬영·마스킹 동의)를 받는 체크박스를 넣기",
               "약관 초안과 앱 내 고지 위치(의뢰 화면 하단·열람 결제 직전)는 피클에게 요청하면 바로 만들어 드립니다"
+            ]
+          },
+          {
+            id: "d1_open_check",
+            group: "③ 오픈 · 테스트",
+            title: "오픈 점검 — 히어로·광고·실제 결제/모자이크 연동 결정",
+            meta: "라이브 앱은 데모 결제·규칙 기반 판정 상태 · 실제 오픈 전에 정할 것 4가지",
+            tags: [{ text: "오픈 전", cls: "warn" }, { text: "정할 것 4가지", cls: "" }],
+            link: "https://sehoon303-se.github.io/harucheck/?v=8",
+            linkText: "D1체크 앱 열기 ↗",
+            details: [
+              "① 결제: 데모로 둘지, 실제 PG(토스·포트원 등)를 붙일지 — 사업자등록·통신판매업과 함께 결정",
+              "② AI 모자이크: 규칙/데모 판정으로 시작할지, 실제 얼굴·번호판 검출 모델을 붙일지 — 서버 비용과 개인정보 처리방침이 함께 바뀜",
+              "③ 히어로 정산: 배분율(현재 히어로 60 / 플랫폼 40), 부정 항목 배분 상한, 정산 주기(주/월), 지급 수단 확정",
+              "④ 가격: 의뢰비 10,000원 · 긍정 5,000원 · 부정 10,000원 유지 여부 (앱 D1_CONFIG 한 블록에서 바뀜)",
+              "오픈 순서 추천: 창원 1개 동에서 히어로 2~3명으로 수기 운영 테스트 → 결제·정산 규칙 굳히기 → PG 연동"
+            ]
+          },
+          {
+            id: "d1_field_test",
+            group: "③ 오픈 · 테스트",
+            title: "지인 소규모 수요 테스트 (창원 1개 동)",
+            meta: "무료 1~3건 · 결제·정산 없이 리포트 형식과 가격 반응만 확인",
+            tags: [{ text: "다음 단계", cls: "" }, { text: "돈 안 드는 테스트", cls: "ok" }],
+            details: [
+              "아는 분 2~3명에게 무료로 한 건 진행 — 결제·정산은 하지 않습니다",
+              "확인할 것: 리포트 형식이 납득되는지 / 의뢰비 10,000원·열람 5,000·10,000원이 비싸게 느껴지는지 / 히어로(관찰자)로 참여할 사람이 주변에 있는지",
+              "리포트는 양식이 이미 있음 — downloads/harucheck-all-files/03_브랜드북_문서/d1check-sample-report.pdf (4쪽 샘플) 복사해 값만 바꿔 사용",
+              "결과는 이 카드 메모나 정리집 PDF ‘변경 이력’에 남겨 두면 다음 판단이 쉬워집니다"
+            ]
+          },
+          {
+            id: "d1_video",
+            group: "③ 오픈 · 테스트",
+            title: "46초 홍보 영상 블루 버전 재제작 여부 결정",
+            meta: "지금 MP4는 이전 그린 색으로 만든 것 · 자막·엔드카드·컷 색보정까지 다시 뽑을 수 있음",
+            tags: [{ text: "그린 색 그대로", cls: "warn" }],
+            details: [
+              "파일: downloads/harucheck-all-files/06_영상/d1check-promo-50s.mp4 (1280×720 · 24fps · 46초 · 자막·BGM 포함)",
+              "홍보를 실제로 시작할 때(수요 테스트 이후) 결정해도 늦지 않음 — 그 전에는 명함·브랜드북·리포트만으로 설명 가능",
+              "블루로 다시 뽑으면 자막·엔드카드·컷 색보정까지 한 번에 재제작"
+            ]
+          },
+          {
+            id: "d1_summary_doc",
+            group: "④ 정리",
+            title: "통합 정리집을 최신으로 유지하기",
+            meta: "downloads/D1체크_통합_정리집.pdf ↔ 앱의 d1check-summary.pdf 는 같은 파일입니다",
+            tags: [{ text: "한 파일로 정리", cls: "ok" }],
+            details: [
+              "내용이 바뀌면 documents/d1check-summary/build_pdf.py 를 고쳐 다시 실행하고, downloads/ 와 이 앱(web/sehun-checklist/) 두 곳에 복사하면 됩니다",
+              "가격·배분율이 바뀌면: web/harucheck/index.html 의 D1_CONFIG → 정리집 PDF ‘03 수익·운영 구조’ → 이 카드 문구 순서로 맞추기",
+              "법적 근거·특허가 진행되면: 정리집 PDF ‘04 법적 근거’·‘05 BM 특허’와 접수번호 기록란에 반영",
+              "출원번호가 나오면 이 카드에 메모로 남겨 두세요 — 14개월·12개월·3년 기한의 기준일입니다"
             ]
           }
         ]
@@ -1022,10 +1173,46 @@
         `;
         secEl.appendChild(head);
 
+        if (sec.note) {
+          const nt = document.createElement("div");
+          nt.className = "section-note";
+          nt.textContent = sec.note;
+          secEl.appendChild(nt);
+        }
+
+        if (sec.doc) {
+          const dc = document.createElement("div");
+          dc.className = "doc-card";
+          const nums = (sec.doc.nums || [])
+            .map(n => `<span class="doc-num">${n}</span>`)
+            .join("");
+          const file = sec.doc.file;
+          dc.innerHTML = `
+            <div class="doc-kicker">${sec.doc.kicker || "PDF"}</div>
+            <div class="doc-title">${sec.doc.title}</div>
+            <div class="doc-meta">${sec.doc.meta}</div>
+            ${nums ? `<div class="doc-nums">${nums}</div>` : ""}
+            <div class="doc-actions">
+              <a class="doc-btn" href="${file}" target="_blank" rel="noopener">정리집 PDF 열기</a>
+              <a class="doc-btn ghost" href="${file}" download="D1체크_통합_정리집.pdf">다운로드</a>
+            </div>
+            <div class="doc-meta" style="margin-top:9px;font-size:14.5px;color:#AFC0D6;">앱에 파일이 함께 저장되어 있어 전화가 안 터져도 열립니다.</div>
+          `;
+          secEl.appendChild(dc);
+        }
+
         const listEl = document.createElement("div");
         listEl.className = "list";
 
+        let lastGroup = null;
         visibleItems.forEach(it => {
+          if (it.group && it.group !== lastGroup) {
+            const gl = document.createElement("div");
+            gl.className = "group-label";
+            gl.textContent = it.group;
+            listEl.appendChild(gl);
+            lastGroup = it.group;
+          }
           const done = isDone(it.id);
           const itemEl = document.createElement("div");
           itemEl.className = "item" + (done ? " done" : "");

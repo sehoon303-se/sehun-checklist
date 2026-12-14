@@ -1,13 +1,14 @@
 /* 실행체크리스트 체크 - Service Worker
  * 전략: network-first (온라인이면 항상 최신, 오프라인이면 캐시)
  */
-const CACHE = "sehun-checklist-v2";
+const CACHE = "sehun-checklist-v3";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./d1check-summary.pdf"
 ];
 
 self.addEventListener("install", (event) => {
