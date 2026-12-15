@@ -1,7 +1,8 @@
 /* 실행체크리스트 체크 - Service Worker
  * 전략: network-first (온라인이면 항상 최신, 오프라인이면 캐시)
+ * v5: 알림(notificationclick) 지원 추가
  */
-const CACHE = "sehun-checklist-v4";
+const CACHE = "sehun-checklist-v5";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -23,6 +24,29 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+  );
+});
+
+/* 알림을 누르면 앱 창을 열거나 이미 열린 창으로 포커스 */
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of all) {
+        if (client.url && client.url.indexOf(self.registration.scope) === 0) {
+          try { await client.focus(); } catch (e) {}
+          if (typeof client.navigate === "function") {
+            try { await client.navigate(target); } catch (e) {}
+          }
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        await self.clients.openWindow(target);
+      }
+    })()
   );
 });
 

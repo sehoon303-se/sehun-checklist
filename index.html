@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>실행체크리스트 체크</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
   <meta name="theme-color" content="#782E34" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -566,9 +567,447 @@
       padding: 4px 6px;
       cursor: pointer;
     }
+
+    /* ---------- 알림 컨트롤 바 ---------- */
+    .notif-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .notif-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 150px;
+    }
+    .notif-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .notif-status::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-sub);
+      flex: 0 0 auto;
+    }
+    .notif-status[data-state="on"] { color: var(--ok); }
+    .notif-status[data-state="on"]::before { background: var(--ok); }
+    .notif-status[data-state="ask"] { color: var(--warn); }
+    .notif-status[data-state="ask"]::before { background: var(--warn); }
+    .notif-status[data-state="deny"] { color: var(--accent); }
+    .notif-status[data-state="deny"]::before { background: var(--accent); }
+    .notif-help {
+      font-size: 16px;
+      color: var(--text-sub);
+      word-break: keep-all;
+      line-height: 1.4;
+    }
+    .notif-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      min-width: 0;
+    }
+    .notif-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .notif-btn.ghost {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .notif-btn:disabled { opacity: 0.55; cursor: default; }
+
+    /* ---------- 인앱 알림 배너 ---------- */
+    .notif-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 60;
+      display: none;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 0;
+      pointer-events: none;
+    }
+    .notif-banner.show { display: block; }
+    .nb-inner {
+      pointer-events: auto;
+      max-width: 736px;
+      margin: 0 auto;
+      background: #6E2A30;
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 30px rgba(20, 8, 10, 0.32);
+      animation: nbDrop 0.26s ease both;
+    }
+    @media (prefers-color-scheme: dark) {
+      .nb-inner { background: #8C3B43; }
+    }
+    @keyframes nbDrop {
+      from { transform: translateY(-120%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .nb-top { display: flex; gap: 10px; align-items: flex-start; }
+    .nb-bell { font-size: 22px; line-height: 1.25; flex: 0 0 auto; }
+    .nb-texts { min-width: 0; flex: 1; }
+    .nb-kicker {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #FFD5D8;
+    }
+    .nb-title {
+      font-size: 20px;
+      font-weight: 700;
+      word-break: keep-all;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .nb-body {
+      font-size: 16px;
+      color: #FFE8E9;
+      word-break: keep-all;
+      margin-top: 3px;
+    }
+    .nb-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .nb-btn {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      background: #fff;
+      color: #6E2A30;
+    }
+    .nb-btn.ghost { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    /* ---------- 날짜별 할 일 ---------- */
+    .daily-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    .daily-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 12px;
+    }
+    .daily-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .daily-datenav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .nav-arrow {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-size: 24px;
+      line-height: 1;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-arrow:active { background: var(--accent-soft); color: var(--accent); }
+    .date-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 19px;
+      font-family: inherit;
+    }
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+    .add-input:focus,
+    .date-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .jump-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .jump-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .chip-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      margin-top: 10px;
+      padding: 6px 0 2px;
+      min-width: 0;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .day-chip {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 41px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      border-radius: 12px;
+      padding: 5px 4px 6px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .dc-wd { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .dc-num {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .day-chip.today { border-color: var(--accent); color: var(--accent); }
+    .day-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .dc-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ok);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .daily-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      min-width: 0;
+    }
+    .daily-label {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .daily-label .mono { font-family: "JetBrains Mono", monospace; }
+    .daily-label .sub { color: var(--text-sub); font-weight: 600; }
+    .daily-progress {
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .daily-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .daily-add {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      min-width: 0;
+    }
+    .daily-add .add-input { width: 100%; }
+    .daily-add-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      min-width: 0;
+    }
+    .time-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 0 10px;
+      font-size: 17px;
+      color: var(--text-sub);
+    }
+    .time-field {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 17px;
+      font-family: inherit;
+      padding: 11px 0;
+    }
+    .time-field:focus { outline: none; }
+    .daily-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      min-width: 0;
+    }
+    .daily-empty {
+      font-size: 17px;
+      color: var(--text-sub);
+      text-align: center;
+      padding: 18px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      word-break: keep-all;
+      line-height: 1.45;
+    }
+    .d-item .item-body { cursor: default; }
+    .d-time-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 7px;
+      min-width: 0;
+    }
+    .time-badge {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .time-badge.set {
+      border-color: transparent;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .time-input-sm {
+      border: 1px solid var(--accent);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 16px;
+      font-family: inherit;
+      min-width: 0;
+      max-width: 130px;
+    }
+    .mini-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .daily-note {
+      margin-top: 13px;
+      font-size: 15.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .daily-note b { color: var(--text); }
+    .daily-prompt {
+      display: inline-block;
+      margin-top: 11px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--accent-soft);
+      padding: 10px 13px;
+      border-radius: 10px;
+      word-break: keep-all;
+    }
   </style>
 </head>
 <body>
+  <div class="notif-banner" id="notifBanner" role="status" aria-live="polite"></div>
+
   <div class="wrap">
     <div class="hero">
       <div class="hero-top">
@@ -588,6 +1027,58 @@
           <button class="filter-btn" data-filter="todo">남은 일</button>
           <button class="filter-btn" data-filter="done">완료</button>
         </div>
+      </div>
+    </div>
+
+    <div class="notif-bar" id="notifBar">
+      <div class="notif-info">
+        <span class="notif-status" id="notifStatus" data-state="ask">알림 허용 필요</span>
+        <span class="notif-help" id="notifHelp">앱이 열려 있을 때 알림이 울립니다</span>
+      </div>
+      <div class="notif-actions">
+        <button class="notif-btn" id="notifEnableBtn" type="button">🔔 알림 켜기</button>
+        <button class="notif-btn ghost" id="notifTestBtn" type="button">🔔 테스트</button>
+      </div>
+    </div>
+
+    <div class="daily-card" id="dailyCard">
+      <div class="daily-head">
+        <div class="daily-title">📅 날짜별 할 일</div>
+        <div class="section-badge" id="dailyBadge">0/0</div>
+      </div>
+
+      <div class="daily-datenav">
+        <button class="nav-arrow" id="dayPrev" type="button" aria-label="이전 날">‹</button>
+        <input class="date-input" id="dailyDateInput" type="date" aria-label="날짜 선택" />
+        <button class="nav-arrow" id="dayNext" type="button" aria-label="다음 날">›</button>
+      </div>
+
+      <div class="quick-row">
+        <button class="jump-btn" type="button" data-jump="-1">어제</button>
+        <button class="jump-btn" type="button" data-jump="0">오늘</button>
+        <button class="jump-btn" type="button" data-jump="1">내일</button>
+      </div>
+
+      <div class="chip-strip" id="dayChips"></div>
+
+      <div class="daily-summary">
+        <div class="daily-label" id="dailyDateLabel"></div>
+        <div class="daily-progress"><div class="daily-progress-fill" id="dailyProgressFill"></div></div>
+      </div>
+
+      <div class="daily-add">
+        <input class="add-input" id="dailyTitle" type="text" maxlength="80" placeholder="이 날 할 일을 적어 주세요" />
+        <div class="daily-add-row">
+          <label class="time-label" for="dailyTime">🔔 <input class="time-field" id="dailyTime" type="time" aria-label="알림 시각(선택)" /></label>
+          <button class="add-btn" id="dailyAddBtn" type="button">추가</button>
+        </div>
+      </div>
+
+      <div class="daily-list" id="dailyList"></div>
+
+      <div class="daily-note">
+        설정한 시각에 <b>인앱 배너와 알림음</b>이 울리고, 알림을 허용하면 <b>폰 알림</b>도 함께 옵니다.
+        알림은 <b>오늘 날짜</b>의 할 일만, <b>앱이 열려 있을 때</b> 울립니다.
       </div>
     </div>
 
@@ -1550,6 +2041,566 @@
           navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
         });
       }
+    })();
+
+    /* ---------- 날짜별 할 일 + 알림 ---------- */
+    (function () {
+      const DAILY_PREFIX = "daily_todos_";
+      const WD = ["일", "월", "화", "수", "목", "금", "토"];
+      const TIME_RE = /^\d{2}:\d{2}$/;
+      let selectedDate = todayStr();
+      let editingTimeId = null;
+
+      const notifState = { audio: null, swReg: null, queue: [], busy: false, timer: null };
+
+      function $(id) { return document.getElementById(id); }
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+      function todayStr() { return ymd(new Date()); }
+      function parseYmd(s) {
+        const p = String(s).split("-").map(Number);
+        return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+      }
+      function shiftDate(s, n) {
+        const d = parseYmd(s);
+        d.setDate(d.getDate() + n);
+        return ymd(d);
+      }
+      function wdOf(s) { return WD[parseYmd(s).getDay()]; }
+      function hhmm(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+      function newId() { return "dt_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+      /* ----- 저장소 (날짜별 키: daily_todos_YYYY-MM-DD) ----- */
+      function getDaily(date) {
+        try {
+          const raw = localStorage.getItem(DAILY_PREFIX + date);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function saveDaily(date, list) {
+        try { localStorage.setItem(DAILY_PREFIX + date, JSON.stringify(list)); } catch (e) {}
+      }
+
+      /* ----- 날짜 이동 ----- */
+      function goToDate(date) {
+        if (!date) return;
+        selectedDate = date;
+        editingTimeId = null;
+        renderDaily();
+      }
+
+      /* ----- 추가 / 체크 / 삭제 / 시각 수정 ----- */
+      function addDaily() {
+        const titleEl = $("dailyTitle");
+        const timeEl = $("dailyTime");
+        const title = titleEl.value.trim();
+        if (!title) { titleEl.focus(); return; }
+        const rawTime = (timeEl.value || "").slice(0, 5);
+        const time = TIME_RE.test(rawTime) ? rawTime : "";
+        const now = new Date();
+        const item = { id: newId(), title: title, time: time, done: false, notifiedAt: null, createdAt: now.toISOString() };
+        if (time && selectedDate === todayStr() && time <= hhmm(now)) item.notifiedAt = now.toISOString();
+        const list = getDaily(selectedDate);
+        list.push(item);
+        saveDaily(selectedDate, list);
+        titleEl.value = "";
+        timeEl.value = "";
+        editingTimeId = null;
+        renderDaily();
+        try { titleEl.focus({ preventScroll: true }); } catch (e) { titleEl.focus(); }
+      }
+
+      function toggleDaily(id) {
+        const list = getDaily(selectedDate);
+        const it = list.find((x) => x.id === id);
+        if (!it) return;
+        it.done = !it.done;
+        if (it.done && !it.notifiedAt) it.notifiedAt = new Date().toISOString();
+        saveDaily(selectedDate, list);
+        renderDaily();
+      }
+
+      function removeDaily(id) {
+        const list = getDaily(selectedDate).filter((x) => x.id !== id);
+        saveDaily(selectedDate, list);
+        if (editingTimeId === id) editingTimeId = null;
+        renderDaily();
+      }
+
+      function saveTime(id, value) {
+        const list = getDaily(selectedDate);
+        const it = list.find((x) => x.id === id);
+        if (!it) return;
+        const v = String(value || "").slice(0, 5);
+        it.time = TIME_RE.test(v) ? v : "";
+        const now = new Date();
+        if (it.time && !it.done && selectedDate === todayStr() && it.time <= hhmm(now)) {
+          it.notifiedAt = now.toISOString();
+        } else {
+          it.notifiedAt = null;
+        }
+        saveDaily(selectedDate, list);
+        editingTimeId = null;
+        renderDaily();
+      }
+
+      /* ----- 렌더링 ----- */
+      function renderChips() {
+        const host = $("dayChips");
+        host.innerHTML = "";
+        const today = todayStr();
+        for (let i = -3; i <= 3; i++) {
+          const ds = shiftDate(selectedDate, i);
+          const list = getDaily(ds);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "day-chip" + (ds === selectedDate ? " active" : "") + (ds === today ? " today" : "");
+          b.dataset.date = ds;
+          b.setAttribute("aria-label", ds + " (" + wdOf(ds) + ")" + (list.length ? " · 할 일 " + list.length + "건" : ""));
+          b.setAttribute("aria-pressed", ds === selectedDate ? "true" : "false");
+          const w = document.createElement("span");
+          w.className = "dc-wd";
+          w.textContent = wdOf(ds);
+          const n = document.createElement("span");
+          n.className = "dc-num";
+          n.textContent = String(parseYmd(ds).getDate());
+          b.appendChild(w);
+          b.appendChild(n);
+          if (list.length) {
+            const doneN = list.filter((x) => x.done).length;
+            const badge = document.createElement("span");
+            badge.className = "dc-badge";
+            badge.textContent = doneN === list.length ? "✓" : String(list.length);
+            b.appendChild(badge);
+          }
+          b.onclick = () => goToDate(ds);
+          host.appendChild(b);
+        }
+      }
+
+      function renderDailyList() {
+        const host = $("dailyList");
+        host.innerHTML = "";
+        const list = getDaily(selectedDate);
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "daily-empty";
+          empty.textContent = "이 날은 아직 할 일이 없어요. 위에 적고 추가를 누르면 바로 저장됩니다.";
+          host.appendChild(empty);
+          return;
+        }
+        list.forEach((it) => {
+          const item = document.createElement("div");
+          item.className = "item d-item" + (it.done ? " done" : "");
+
+          const main = document.createElement("div");
+          main.className = "item-main";
+
+          const checkHit = document.createElement("div");
+          checkHit.className = "check-hit";
+          checkHit.setAttribute("role", "checkbox");
+          checkHit.setAttribute("aria-checked", it.done ? "true" : "false");
+          checkHit.setAttribute("tabindex", "0");
+          checkHit.onclick = () => toggleDaily(it.id);
+          checkHit.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleDaily(it.id); } };
+          const box = document.createElement("div");
+          box.className = "check-box";
+          box.innerHTML = checkSvg();
+          checkHit.appendChild(box);
+
+          const body = document.createElement("div");
+          body.className = "item-body";
+          const title = document.createElement("div");
+          title.className = "item-title";
+          title.textContent = it.title;
+          body.appendChild(title);
+
+          const row = document.createElement("div");
+          row.className = "d-time-row";
+          if (editingTimeId === it.id) {
+            const ti = document.createElement("input");
+            ti.type = "time";
+            ti.className = "time-input-sm";
+            ti.value = it.time || "";
+            ti.setAttribute("aria-label", "알림 시각");
+            const save = document.createElement("button");
+            save.type = "button";
+            save.className = "mini-btn";
+            save.textContent = "저장";
+            save.onclick = () => saveTime(it.id, ti.value);
+            const cancel = document.createElement("button");
+            cancel.type = "button";
+            cancel.className = "time-badge";
+            cancel.textContent = "취소";
+            cancel.onclick = () => { editingTimeId = null; renderDaily(); };
+            row.appendChild(ti);
+            row.appendChild(save);
+            row.appendChild(cancel);
+            host.__focusTime = ti;
+          } else {
+            const tb = document.createElement("button");
+            tb.type = "button";
+            tb.className = "time-badge" + (it.time ? " set" : "");
+            tb.textContent = it.time ? "🔔 " + it.time : "🔔 시각 추가";
+            tb.setAttribute("aria-label", it.time ? "알림 시각 " + it.time + " 수정" : "알림 시각 추가");
+            tb.onclick = () => { editingTimeId = it.id; renderDaily(); };
+            row.appendChild(tb);
+          }
+          body.appendChild(row);
+
+          main.appendChild(checkHit);
+          main.appendChild(body);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.textContent = "삭제";
+          del.onclick = () => removeDaily(it.id);
+          main.appendChild(del);
+
+          item.appendChild(main);
+          host.appendChild(item);
+        });
+        if (editingTimeId && host.__focusTime && host.__focusTime.focus) {
+          try { host.__focusTime.focus({ preventScroll: true }); } catch (e) {}
+          host.__focusTime = null;
+        }
+      }
+
+      function renderDaily() {
+        const list = getDaily(selectedDate);
+        const doneN = list.filter((x) => x.done).length;
+
+        $("dailyDateInput").value = selectedDate;
+        $("dailyBadge").textContent = doneN + "/" + list.length;
+
+        const label = $("dailyDateLabel");
+        label.innerHTML = "";
+        const dpart = document.createElement("span");
+        dpart.className = "mono";
+        dpart.textContent = selectedDate;
+        const wpart = document.createElement("span");
+        wpart.className = "sub";
+        wpart.textContent = " (" + wdOf(selectedDate) + ")";
+        const rest = document.createElement("span");
+        rest.className = "sub";
+        rest.textContent = list.length
+          ? " · " + doneN + " / " + list.length + " 완료" + (doneN === list.length ? " 🎉" : "")
+          : " · 아직 할 일 없음";
+        label.appendChild(dpart);
+        label.appendChild(wpart);
+        label.appendChild(rest);
+
+        $("dailyProgressFill").style.width = (list.length ? Math.round((doneN / list.length) * 100) : 0) + "%";
+
+        document.querySelectorAll(".jump-btn").forEach((b) => {
+          const off = Number(b.dataset.jump);
+          b.classList.toggle("active", shiftDate(todayStr(), off) === selectedDate);
+        });
+
+        renderChips();
+        renderDailyList();
+      }
+
+      /* ----- 소리 ----- */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!notifState.audio) {
+          try { notifState.audio = new AC(); } catch (e) { return null; }
+        }
+        if (notifState.audio.state === "suspended") {
+          notifState.audio.resume().catch(() => {});
+        }
+        return notifState.audio;
+      }
+
+      function playChime() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t0 = ctx.currentTime;
+          [880, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            const start = t0 + i * 0.19;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.22, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.45);
+          });
+        } catch (e) {}
+      }
+
+      /* ----- 권한 상태 ----- */
+      function notifApi() {
+        return (typeof window !== "undefined" && "Notification" in window) ? window.Notification : null;
+      }
+      function permissionState() {
+        const N = notifApi();
+        return N ? N.permission : "unsupported";
+      }
+
+      function refreshNotifStatus() {
+        const status = $("notifStatus");
+        const btn = $("notifEnableBtn");
+        const help = $("notifHelp");
+        const p = permissionState();
+        if (p === "unsupported") {
+          status.dataset.state = "deny";
+          status.textContent = "시스템 알림 미지원";
+          btn.disabled = true;
+          btn.textContent = "🔔 알림 미지원";
+          help.textContent = "이 브라우저에서는 폰 알림을 쓸 수 없어요 · 인앱 배너와 소리는 그대로 작동합니다";
+          return;
+        }
+        btn.disabled = false;
+        help.textContent = "앱이 열려 있을 때 알림이 울립니다";
+        if (p === "granted") {
+          status.dataset.state = "on";
+          status.textContent = "알림 허용됨";
+          btn.textContent = "🔔 알림 켜짐";
+        } else if (p === "denied") {
+          status.dataset.state = "deny";
+          status.textContent = "알림 차단됨";
+          btn.textContent = "🔔 알림 차단됨";
+        } else {
+          status.dataset.state = "ask";
+          status.textContent = "알림 허용 필요";
+          btn.textContent = "🔔 알림 켜기";
+        }
+      }
+
+      async function enableNotifications() {
+        ensureAudio();
+        const N = notifApi();
+        if (!N) {
+          queueBanner({ kicker: "알림 안내", title: "이 화면은 폰 알림을 쓸 수 없어요", body: "인앱 배너와 알림음은 그대로 작동합니다." });
+          return;
+        }
+        let p = N.permission;
+        if (p === "default") {
+          try { p = await N.requestPermission(); } catch (e) { p = N.permission; }
+        }
+        refreshNotifStatus();
+        if (p === "granted") {
+          playChime();
+          queueBanner({ kicker: "알림 켜짐", title: "이제 설정한 시각에 알려 드릴게요", body: "앱이 열려 있으면 인앱 배너·알림음·폰 알림이 함께 옵니다." });
+          showSystemNoti("실행체크리스트", "알림이 켜졌습니다. 설정한 시각에 알려 드릴게요.");
+        } else if (p === "denied") {
+          queueBanner({
+            kicker: "알림 차단됨",
+            title: "브라우저가 알림을 막고 있어요",
+            body: "주소창 옆 자물쇠 → 알림 → ‘허용’으로 바꾸면 폰 알림도 옵니다. 인앱 배너와 소리는 계속 작동합니다."
+          });
+        }
+      }
+
+      function testNotification() {
+        const now = new Date();
+        playChime();
+        const p = permissionState();
+        let body = hhmm(now) + " · 실제 알림도 이렇게 배너와 소리로 알려 드려요.";
+        if (p !== "granted") body += " 폰 알림은 [🔔 알림 켜기] 후에 옵니다.";
+        queueBanner({ kicker: "테스트 알림", title: "🔔 알림이 이렇게 울립니다", body: body });
+        showSystemNoti("🔔 실행체크 알림 테스트", hhmm(now) + " · 알림이 정상 작동합니다");
+      }
+
+      /* ----- 폰(시스템) 알림 ----- */
+      async function showSystemNoti(title, body) {
+        const N = notifApi();
+        if (!N || N.permission !== "granted") return false;
+        try {
+          let reg = notifState.swReg;
+          if (!reg && navigator.serviceWorker) {
+            reg = await navigator.serviceWorker.getRegistration();
+            notifState.swReg = reg || null;
+          }
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification(title, {
+              body: body,
+              icon: "icon-192.png",
+              badge: "icon-192.png",
+              tag: "sehun-checklist-" + Date.now(),
+              data: { url: "./" }
+            });
+            return true;
+          }
+        } catch (e) {}
+        try {
+          new N(title, { body: body, icon: "icon-192.png" });
+          return true;
+        } catch (e) { return false; }
+      }
+
+      /* ----- 인앱 배너 (한 번에 하나씩) ----- */
+      function queueBanner(opts) {
+        notifState.queue.push(opts);
+        if (!notifState.busy) showNextBanner();
+      }
+
+      function showNextBanner() {
+        const host = $("notifBanner");
+        if (!notifState.queue.length) {
+          notifState.busy = false;
+          host.classList.remove("show");
+          host.innerHTML = "";
+          return;
+        }
+        notifState.busy = true;
+        const o = notifState.queue.shift();
+        host.innerHTML = "";
+
+        const inner = document.createElement("div");
+        inner.className = "nb-inner";
+
+        const top = document.createElement("div");
+        top.className = "nb-top";
+        const bell = document.createElement("div");
+        bell.className = "nb-bell";
+        bell.textContent = "🔔";
+        const texts = document.createElement("div");
+        texts.className = "nb-texts";
+        const kicker = document.createElement("div");
+        kicker.className = "nb-kicker";
+        kicker.textContent = o.kicker || "알림";
+        texts.appendChild(kicker);
+        const title = document.createElement("div");
+        title.className = "nb-title";
+        title.textContent = o.title || "";
+        texts.appendChild(title);
+        if (o.body) {
+          const body = document.createElement("div");
+          body.className = "nb-body";
+          body.textContent = o.body;
+          texts.appendChild(body);
+        }
+        top.appendChild(bell);
+        top.appendChild(texts);
+        inner.appendChild(top);
+
+        const actions = document.createElement("div");
+        actions.className = "nb-actions";
+        if (o.todoId) {
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "nb-btn";
+          doneBtn.textContent = "완료 처리";
+          doneBtn.onclick = () => completeFromBanner(o.date, o.todoId);
+          actions.appendChild(doneBtn);
+        }
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "nb-btn" + (o.todoId ? " ghost" : "");
+        closeBtn.textContent = "닫기";
+        closeBtn.onclick = () => dismissBanner();
+        actions.appendChild(closeBtn);
+        inner.appendChild(actions);
+
+        host.appendChild(inner);
+        host.classList.add("show");
+
+        clearTimeout(notifState.timer);
+        notifState.timer = setTimeout(dismissBanner, 20000);
+      }
+
+      function dismissBanner() {
+        clearTimeout(notifState.timer);
+        const host = $("notifBanner");
+        host.classList.remove("show");
+        host.innerHTML = "";
+        setTimeout(showNextBanner, 240);
+      }
+
+      function completeFromBanner(date, id) {
+        const list = getDaily(date);
+        const it = list.find((x) => x.id === id);
+        if (it) {
+          it.done = true;
+          it.notifiedAt = it.notifiedAt || new Date().toISOString();
+          saveDaily(date, list);
+          renderDaily();
+        }
+        dismissBanner();
+      }
+
+      /* ----- 예약 시각 확인 (앱이 열려 있는 동안) ----- */
+      function checkDueAlerts() {
+        const today = todayStr();
+        const list = getDaily(today);
+        const now = new Date();
+        const nowHM = hhmm(now);
+        const due = [];
+        list.forEach((it) => {
+          if (!it || it.done || !it.time || it.notifiedAt) return;
+          if (TIME_RE.test(it.time) && it.time <= nowHM) {
+            it.notifiedAt = now.toISOString();
+            due.push(it);
+          }
+        });
+        if (!due.length) return;
+        saveDaily(today, list);
+        due.sort((a, b) => String(a.time).localeCompare(String(b.time)));
+        due.forEach((it) => {
+          queueBanner({
+            kicker: "할 일 알림 · " + it.time,
+            title: it.title,
+            body: today + " (" + wdOf(today) + ")",
+            todoId: it.id,
+            date: today
+          });
+          showSystemNoti("⏰ " + it.time + " 실행체크", it.title);
+        });
+        playChime();
+        renderDaily();
+      }
+
+      /* ----- 시작 ----- */
+      function initDaily() {
+        $("dailyAddBtn").onclick = addDaily;
+        $("dailyTitle").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); addDaily(); }
+        });
+        $("dailyTime").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); addDaily(); }
+        });
+        $("dailyDateInput").addEventListener("change", (e) => {
+          const v = e.target.value;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(v)) goToDate(v);
+          else e.target.value = selectedDate;
+        });
+        $("dayPrev").onclick = () => goToDate(shiftDate(selectedDate, -1));
+        $("dayNext").onclick = () => goToDate(shiftDate(selectedDate, 1));
+        document.querySelectorAll(".jump-btn").forEach((b) => {
+          b.onclick = () => goToDate(shiftDate(todayStr(), Number(b.dataset.jump)));
+        });
+        $("notifEnableBtn").addEventListener("click", enableNotifications);
+        $("notifTestBtn").addEventListener("click", testNotification);
+
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.ready.then((r) => { notifState.swReg = r; }).catch(() => {});
+        }
+
+        refreshNotifStatus();
+        renderDaily();
+
+        setTimeout(checkDueAlerts, 3000);
+        setInterval(checkDueAlerts, 20000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            refreshNotifStatus();
+            checkDueAlerts();
+          }
+        });
+      }
+
+      initDaily();
     })();
   </script>
 </body>
