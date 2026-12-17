@@ -1,8 +1,9 @@
 /* 실행체크리스트 체크 - Service Worker
  * 전략: network-first (온라인이면 항상 최신, 오프라인이면 캐시)
  * v5: 알림(notificationclick) 지원 추가
+ * v6: 곡괭이 상점 4선 섹션 추가
  */
-const CACHE = "sehun-checklist-v5";
+const CACHE = "sehun-checklist-v6";
 const PRECACHE = [
   "./",
   "./index.html",
