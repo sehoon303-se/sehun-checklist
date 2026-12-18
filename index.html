@@ -2136,12 +2136,50 @@
       function newId() { return "dt_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
       /* ----- 저장소 (날짜별 키: daily_todos_YYYY-MM-DD) ----- */
-      function getDaily(date) {
+      const SEEDED_DAILY = {
+        "2026-12-19": [
+          {
+            id: "seed_20261219_betman",
+            title: "⚽ 베트맨 토요일 후보: FC도쿄(1.36)·레버쿠젠(1.39)·세비야(1.43)·가시마(1.51) — 08:00 자동 분석·배팅",
+            time: "08:00"
+          },
+          {
+            id: "seed_20261219_keirin",
+            title: "🚴 경륜 광명 16R(18:54 특선) 관망: 수성(2 김옥철·6 손제용) vs 신사(5 이재림·7 이태호) 컨디션·200m 시속 수집",
+            time: "18:54"
+          }
+        ]
+      };
+      function ensureSeededDaily(date) {
+        const seeds = SEEDED_DAILY[date];
+        if (!seeds || !seeds.length) return;
+        const flagKey = "daily_seeded_" + date;
+        let doneIds = [];
+        try { doneIds = JSON.parse(localStorage.getItem(flagKey) || "[]"); } catch (e) { doneIds = []; }
+        if (!Array.isArray(doneIds)) doneIds = [];
+        const list = getDailyRaw(date);
+        let changed = false;
+        seeds.forEach(function (s) {
+          if (doneIds.indexOf(s.id) !== -1) return;
+          if (!list.some(function (it) { return it.id === s.id; })) {
+            list.push({ id: s.id, title: s.title, time: s.time || "", done: false, notifiedAt: null, createdAt: new Date().toISOString() });
+            changed = true;
+          }
+          doneIds.push(s.id);
+        });
+        if (changed) saveDaily(date, list);
+        try { localStorage.setItem(flagKey, JSON.stringify(doneIds)); } catch (e) {}
+      }
+      function getDailyRaw(date) {
         try {
           const raw = localStorage.getItem(DAILY_PREFIX + date);
           const arr = raw ? JSON.parse(raw) : [];
           return Array.isArray(arr) ? arr : [];
         } catch (e) { return []; }
+      }
+      function getDaily(date) {
+        ensureSeededDaily(date);
+        return getDailyRaw(date);
       }
       function saveDaily(date, list) {
         try { localStorage.setItem(DAILY_PREFIX + date, JSON.stringify(list)); } catch (e) {}
