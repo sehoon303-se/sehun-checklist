@@ -4,7 +4,7 @@
  * v6: 곡괭이 상점 4선 섹션 추가
  * v7: 2026-12-19 토요일 경기 분석 일정 시드 추가
  */
-const CACHE = "sehun-checklist-v7";
+const CACHE = "sehun-checklist-v8";
 const PRECACHE = [
   "./",
   "./index.html",
