@@ -3,8 +3,9 @@
  * v5: 알림(notificationclick) 지원 추가
  * v6: 곡괭이 상점 4선 섹션 추가
  * v7: 2026-12-19 토요일 경기 분석 일정 시드 추가
+ * v8/v9: 파손폰 창원 상남동 매도 섹션 추가
  */
-const CACHE = "sehun-checklist-v8";
+const CACHE = "sehun-checklist-v9";
 const PRECACHE = [
   "./",
   "./index.html",
