@@ -5,8 +5,9 @@
  * v7: 2026-12-19 토요일 경기 분석 일정 시드 추가
  * v8/v9: 파손폰 창원 상남동 매도 섹션 추가
  * v10: 2027-01-01 경륜 1일차 섹션·날짜별 시드 추가
+ * v11: 2027-01-01 경륜 섹션을 22경주 전체 표(② 유형 규칙)로 교체, 날짜별 시드도 22경주로 교체
  */
-const CACHE = "sehun-checklist-v10";
+const CACHE = "sehun-checklist-v11";
 const PRECACHE = [
   "./",
   "./index.html",
