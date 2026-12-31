@@ -4,8 +4,9 @@
  * v6: 곡괭이 상점 4선 섹션 추가
  * v7: 2026-12-19 토요일 경기 분석 일정 시드 추가
  * v8/v9: 파손폰 창원 상남동 매도 섹션 추가
+ * v10: 2027-01-01 경륜 1일차 섹션·날짜별 시드 추가
  */
-const CACHE = "sehun-checklist-v9";
+const CACHE = "sehun-checklist-v10";
 const PRECACHE = [
   "./",
   "./index.html",
