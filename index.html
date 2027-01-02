@@ -2241,11 +2241,6 @@
             title: "⚽ 베트맨 토요일 후보: FC도쿄(1.36)·레버쿠젠(1.39)·세비야(1.43)·가시마(1.51) — 08:00 자동 분석·배팅",
             time: "08:00"
           },
-          {
-            id: "seed_20261219_keirin",
-            title: "🚴 경륜 광명 16R(18:54 특선) 관망: 수성(2 김옥철·6 손제용) vs 신사(5 이재림·7 이태호) 컨디션·200m 시속 수집",
-            time: "18:54"
-          }
         ],
                 "2027-01-02": [
           {
@@ -2272,6 +2267,37 @@
           keys.forEach(function (k) { localStorage.removeItem(k); });
         } catch (e) {}
         try { localStorage.setItem(flagKey, "1"); } catch (e) {}
+      }
+      /* v14: 경륜 관련 체크박스 정리 — 오늘(2027-01-02) 예측표만 남기고 지난 날짜·직접 추가한 경륜 항목 삭제 (세훈 님 지시) */
+      function cleanupKeirinItems() {
+        const KEEP_ID = "seed_20270102_keirin_table";
+        const KEY_FLAG = "cleanup_keirin_20270102";
+        try { if (localStorage.getItem(KEY_FLAG) === "1") return; } catch (e) { return; }
+        const isKeirin = function (it) {
+          if (!it) return false;
+          const t = String(it.title || "");
+          return t.indexOf("경륜") !== -1 || t.indexOf("경정") !== -1;
+        };
+        try {
+          const keys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.indexOf(DAILY_PREFIX) === 0) keys.push(k);
+          }
+          keys.forEach(function (k) {
+            let arr;
+            try { arr = JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return; }
+            if (!Array.isArray(arr)) return;
+            const next = arr.filter(function (it) { return !(isKeirin(it) && it.id !== KEEP_ID); });
+            if (next.length !== arr.length) saveDaily(k.slice(DAILY_PREFIX.length), next);
+          });
+          const custom = getCustomItems();
+          if (Array.isArray(custom) && custom.length) {
+            const kept = custom.filter(function (it) { return !isKeirin(it); });
+            if (kept.length !== custom.length) saveCustomItems(kept);
+          }
+        } catch (e) {}
+        try { localStorage.setItem(KEY_FLAG, "1"); } catch (e) {}
       }
       function ensureSeededDaily(date) {
         migrateLegacyKeirinSeeds(date);
@@ -2814,6 +2840,7 @@
           navigator.serviceWorker.ready.then((r) => { notifState.swReg = r; }).catch(() => {});
         }
 
+        cleanupKeirinItems();
         refreshNotifStatus();
         renderDaily();
 
